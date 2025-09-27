@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Local Storage</h2>
+    <form action="" onsubmit="login(event)">
+      <label for="">Username</label>
+      <input type="text" id="username" placeholder="username"> <br>
+
+      <label for="">Password</label>
+      <input type="password" id="password" placeholder="password">
+      <br>
+      <button type="submit">Login</button>
+    </form>
+    <button onclick="getDetails()">Get Credentials</button>
+    <h2 id="loginDisplay"></h2>
+
+
+
+
+    <script>
+
+      function login(event){
+        event.preventDefault();
+        let loginDisplay = document.getElementById("loginDisplay");
+        let userUsername = document.getElementById("username").value;
+        let userPassword = document.getElementById("password").value;
+
+        if(!userUsername || !userPassword){
+          alert("Input both fields to login");
+        }else{
+          loginDisplay.textContent = `Welcome ${userUsername}, you're logged in!!! `;
+          
+          let loginInfo = {
+          username: userUsername,
+          password: userPassword
+        }
+
+        let loginInfo_serialized = JSON.stringify(loginInfo);
+        localStorage.setItem("User Credentials", loginInfo_serialized);
+        }
+
+        userUsername.value = "";
+        userPassword.value = "";
+          
+      }
+
+      function getDetails(){
+        let loginInfo_deserialized = JSON.parse(localStorage.getItem("User Credentials"));
+        loginDisplay.textContent = `Username: ${loginInfo_deserialized.username} => ${loginInfo_deserialized.password}`;
+      }
+
+
+
+
+      // let displayData = document.getElementById("display-data");
+      // let profileObj = {user1:{name: "John", age: 50, job: "Artist"},
+      //                   user2:{name: "Jackson", age: 35, job: "Footballer"}
+      // };
+      // let = profileObj_serialized = JSON.stringify(profileObj);//converts the object to string
+      // localStorage.setItem("Profile", profileObj_serialized); // inserts the JSON object into localStorage
+      // let profileObj_deserialized = JSON.parse(localStorage.getItem("Profile")); //converts string object to JSON format
+    </script>
+  </body>
+</html>
